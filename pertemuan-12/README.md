@@ -15,3 +15,4 @@ Pertemuan 12
 13. menjalankan kueri INSERT menggunakan MySQLi
 14. menutup statement setelah proses INSERT P12
 15. menguji penyimpanan data dan penanganan INSERT P12
+16. Menerapkan PRG flash message dan old input P12
