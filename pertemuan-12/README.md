@@ -4,3 +4,4 @@ Pertemuan 12
 2. menyiapkan direktori dan lingkungan pengembangan pertemuan - 12
 3. memeriksa kesiapan basis data dan tabel kontak P12
 4. mengaktifkan session pada halaman utama P12
+5. menambahkan pemeriksaan metode POST pada P12

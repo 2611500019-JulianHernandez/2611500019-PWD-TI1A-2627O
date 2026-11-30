@@ -1,7 +1,5 @@
 <?php
-#dimatikan pada P11
-#session_start();
-
+session_start(); # P12
 require_once("fungsi.php");
 require_once("koneksi.php"); # P11
 
@@ -24,6 +22,13 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 /* echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>"; */
+
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+// Pemrosesan data formulir dilakukan di dalam blok ini.
+}
+
 
 $daftarKategori = ["Akademik", "Organisasi", "Lomba", "Pengabdian"];
 $jumlahKategori = count($daftarKategori);
