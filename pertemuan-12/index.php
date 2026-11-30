@@ -181,6 +181,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         unset($_SESSION["status_validasi"]);
       }
 
+      // Menutup statement.
+      mysqli_stmt_close($stmt);
+
     } else {
       $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
       $_SESSION["old_input"] = $oldInput;
