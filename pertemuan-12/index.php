@@ -156,6 +156,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($stmt) {
       // Pengikatan parameter dan eksekusi statement.
 
+      // Mengikat parameter.
+      mysqli_stmt_bind_param(
+        $stmt,
+        "ssisssss",
+        $nama,
+        $email,
+        $semesterValid,
+        $tanggal,
+        $jenisPesan,
+        $minat,
+        $prodi,
+        $pesan
+      );
+
     } else {
       $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
       $_SESSION["old_input"] = $oldInput;
