@@ -122,9 +122,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $errors[] = "Pilih minimal satu topik yang diminati.";
   }
 
-  // Menggabungkan pilihan minat menjadi satu teks.
-  $minat = implode(", ", $minatValid);
-
   // Menyimpan isian lama.
   $oldInput = [
     "nama" => $nama,
@@ -141,7 +138,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $_SESSION["form_errors"] = $errors;
     $_SESSION["old_input"] = $oldInput;
     unset($_SESSION["status_validasi"]);
-  } else {
+  
+    } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
@@ -150,42 +148,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                   (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-                  // Menyiapkan statement.
-    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+    try {
+      $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
-    if ($stmt) {
-      // Pengikatan parameter dan eksekusi statement.
-
-      // Mengikat parameter.
       mysqli_stmt_bind_param(
         $stmt,
         "ssisssss",
-        $nama,
-        $email,
-        $semesterValid,
-        $tanggal,
-        $jenisPesan,
-        $minat,
-        $prodi,
-        $pesan
+        $nama, $email, $semesterValid, $tanggal,
+        $jenisPesan, $minat, $prodi, $pesan
       );
 
-      // Menjalankan statement.
-      if (mysqli_stmt_execute($stmt)) {
-        $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
-        unset($_SESSION["form_errors"]);
-        unset($_SESSION["old_input"]);
-      } else {
-        $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
-        $_SESSION["old_input"] = $oldInput;
-        unset($_SESSION["status_validasi"]);
-      }
-
-      // Menutup statement.
+      mysqli_stmt_execute($stmt);
       mysqli_stmt_close($stmt);
 
-    } else {
-      $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
+      $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+      unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+    } catch (mysqli_sql_exception $e) {
+      $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }
@@ -194,6 +173,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   header("Location: index.php#contact");
   exit;
 }
+
+// P12: Mengambil pesan sementara dari session setelah redirect.
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$oldInput = $_SESSION["old_input"] ?? [];
+
+unset(
+  $_SESSION["form_errors"],
+  $_SESSION["status_validasi"],
+  $_SESSION["old_input"]
+);
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -341,51 +331,71 @@ switch ($programStudi) {
                 <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
             </p>
 
+            <?php if (count($errors) > 0): ?>
+            <ul class="form-feedback-error">
+                <?php foreach ($errors as $error): ?>
+                <li><?= bersihkan($error); ?></li>
+                <?php endforeach; ?>
+            </ul>
+            <?php elseif ($statusValidasi !== ""): ?>
+            <p class="form-feedback-success">
+                <?= bersihkan($statusValidasi); ?>
+            </p>
+            <?php endif; ?>
+
             <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post"
                 novalidate>
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br />
 
-                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap"
+                    <input class="input-form" type="text" id="nama" name="nama"
+                        value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" placeholder="Masukkan nama lengkap"
                         minlength="3" maxlength="50" required />
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label><br />
 
-                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com"
+                    <input class="input-form" type="email" id="email" name="email"
+                        value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" placeholder="nama@email.com"
                         required />
                 </div>
 
                 <div class="form-group">
                     <label for="semester">Semester</label><br />
 
-                    <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required />
+                    <input class="input-form" type="number" id="semester" name="semester"
+                        value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" min="1" max="14" required />
                 </div>
 
                 <div class="form-group">
                     <label for="tanggal">Tanggal Kunjungan</label><br />
 
-                    <input class="input-form" type="date" id="tanggal" name="tanggal" required />
+                    <input class="input-form" type="date" id="tanggal" name="tanggal"
+                        value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" required />
                 </div>
 
                 <div class="form-group">
                     <p>Jenis Pesan</p>
 
-                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan"
+                        <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> required />
                     <label for="pertanyaan">Pertanyaan</label>
 
-                    <input type="radio" id="saran" name="jenis_pesan" value="saran" />
+                    <input type="radio" id="saran" name="jenis_pesan" value="saran"
+                        <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
                     <label for="saran">Saran</label>
                 </div>
 
                 <div class="form-group">
                     <p>Topik yang Diminati</p>
 
-                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
+                        <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> />
                     <label for="minat-html">HTML</label>
 
-                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
+                        <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : "" ?> />
                     <label for="minat-css">CSS</label>
                 </div>
 
@@ -394,8 +404,8 @@ switch ($programStudi) {
 
                     <select class="input-form" id="prodi" name="prodi" required>
                         <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI">Sistem Informasi</option>
-                        <option value="TI">Teknik Informatika</option>
+                        <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                        <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
                     </select>
                 </div>
 
@@ -403,7 +413,7 @@ switch ($programStudi) {
                     <label for="pesan">Pesan</label><br />
 
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda"
-                        required></textarea>
+                        required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
                 </div>
 
                 <button type="submit">Kirim</button>
