@@ -125,9 +125,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   // Menggabungkan pilihan minat menjadi satu teks.
   $minat = implode(", ", $minatValid);
 
-	// Mengarahkan kembali browser ke halaman GET.
-	header("Location: index.php#contact");
-	exit;
+  // Menyimpan isian lama.
+  $oldInput = [
+    "nama" => $nama,
+    "email" => $email,
+    "semester" => $semesterForm,
+    "tanggal" => $tanggal,
+    "jenis_pesan" => $jenisPesan,
+    "minat" => $minatValid,
+    "prodi" => $prodi,
+    "pesan" => $pesan
+  ];
+
+  if (count($errors) > 0) {
+    $_SESSION["form_errors"] = $errors;
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
+  } else {
+    // Menggabungkan pilihan minat menjadi satu teks.
+    $minat = implode(", ", $minatValid);
+
+    // Menyiapkan kueri INSERT.
+    $sqlInsert = "INSERT INTO tbl_kontak_2611500019
+                  (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+  }
+
+  header("Location: index.php#contact");
+  exit;
 }
 
 // P6: PHP dasar dan pemrograman sisi peladen
