@@ -125,7 +125,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   // Menggabungkan pilihan minat menjadi satu teks.
   $minat = implode(", ", $minatValid);
 
-
 	// Mengarahkan kembali browser ke halaman GET.
 	header("Location: index.php#contact");
 	exit;
