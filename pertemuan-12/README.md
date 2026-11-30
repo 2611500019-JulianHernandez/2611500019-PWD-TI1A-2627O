@@ -5,3 +5,4 @@ Pertemuan 12
 3. memeriksa kesiapan basis data dan tabel kontak P12
 4. mengaktifkan session pada halaman utama P12
 5. menambahkan pemeriksaan metode POST pada P12
+6. mengambil dan menormalisasi data formulir P12
