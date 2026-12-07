@@ -108,7 +108,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		? trim($_POST["pesan"])
 		: "";
 
-        // Validasi nama.
+	// Validasi nama.
 	if (strlen($nama) < 3 || strlen($nama) > 50) {
 		$errors[] = "Nama harus diisi 3 sampai 50 karakter.";
 	}
@@ -157,73 +157,73 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
-    // Mengambil data checkbox.
-  $minatInput = $_POST["minat"] ?? [];
-  $minatValid = [];
+	// Mengambil data checkbox.
+	$minatInput = $_POST["minat"] ?? [];
+	$minatValid = [];
 
-  if (is_array($minatInput)) {
-    foreach ($minatInput as $pilihan) {
-      if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-        $minatValid[] = $pilihan;
-      }
-    }
-  }
+	if (is_array($minatInput)) {
+		foreach ($minatInput as $pilihan) {
+			if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+				$minatValid[] = $pilihan;
+			}
+		}
+	}
 
-  // Validasi topik yang diminati.
-  if (count($minatValid) === 0) {
-    $errors[] = "Pilih minimal satu topik yang diminati.";
-  }
+	// Validasi topik yang diminati.
+	if (count($minatValid) === 0) {
+		$errors[] = "Pilih minimal satu topik yang diminati.";
+	}
 
-  // Menyimpan isian lama.
-  $oldInput = [
-    "nama" => $nama,
-    "email" => $email,
-    "semester" => $semesterForm,
-    "tanggal" => $tanggal,
-    "jenis_pesan" => $jenisPesan,
-    "minat" => $minatValid,
-    "prodi" => $prodi,
-    "pesan" => $pesan
-  ];
+	// Menyimpan isian lama.
+	$oldInput = [
+		"nama" => $nama,
+		"email" => $email,
+		"semester" => $semesterForm,
+		"tanggal" => $tanggal,
+		"jenis_pesan" => $jenisPesan,
+		"minat" => $minatValid,
+		"prodi" => $prodi,
+		"pesan" => $pesan
+	];
 
-  if (count($errors) > 0) {
-    $_SESSION["form_errors"] = $errors;
-    $_SESSION["old_input"] = $oldInput;
-    unset($_SESSION["status_validasi"]);
-  
-    } else {
-    // Menggabungkan pilihan minat menjadi satu teks.
-    $minat = implode(", ", $minatValid);
+	if (count($errors) > 0) {
+		$_SESSION["form_errors"] = $errors;
+		$_SESSION["old_input"] = $oldInput;
+		unset($_SESSION["status_validasi"]);
 
-    // Menyiapkan kueri INSERT.
-    $sqlInsert = "INSERT INTO tbl_kontak_2611500019
+	} else {
+		// Menggabungkan pilihan minat menjadi satu teks.
+		$minat = implode(", ", $minatValid);
+
+		// Menyiapkan kueri INSERT.
+		$sqlInsert = "INSERT INTO tbl_kontak_2611500019
                   (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-    try {
-      $stmt = mysqli_prepare($koneksi, $sqlInsert);
+		try {
+			$stmt = mysqli_prepare($koneksi, $sqlInsert);
 
-      mysqli_stmt_bind_param(
-        $stmt,
-        "ssisssss",
-        $nama, $email, $semesterValid, $tanggal,
-        $jenisPesan, $minat, $prodi, $pesan
-      );
+			mysqli_stmt_bind_param(
+				$stmt,
+				"ssisssss",
+				$nama, $email, $semesterValid, $tanggal,
+				$jenisPesan, $minat, $prodi, $pesan
+			);
 
-      mysqli_stmt_execute($stmt);
-      mysqli_stmt_close($stmt);
+			mysqli_stmt_execute($stmt);
+			mysqli_stmt_close($stmt);
 
-      $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
-      unset($_SESSION["form_errors"], $_SESSION["old_input"]);
-    } catch (mysqli_sql_exception $e) {
-      $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
-      $_SESSION["old_input"] = $oldInput;
-      unset($_SESSION["status_validasi"]);
-    }
-  }
+			$_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+			unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+		} catch (mysqli_sql_exception $e) {
+			$_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
+			$_SESSION["old_input"] = $oldInput;
+			unset($_SESSION["status_validasi"]);
+		}
+	}
 
-  header("Location: index.php#contact");
-  exit;
+	header("Location: index.php#contact");
+	exit;
 }
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
@@ -232,10 +232,17 @@ $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
 
 unset(
-  $_SESSION["form_errors"],
-  $_SESSION["status_validasi"],
-  $_SESSION["old_input"]
+	$_SESSION["form_errors"],
+	$_SESSION["status_validasi"],
+	$_SESSION["old_input"]
 );
+
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -474,8 +481,8 @@ switch ($programStudi) {
             </form>
 
             <?php if (isset($_GET["id"])): ?>
-<p><?= bersihkan($pesanEdit); ?></p>
-<?php endif; ?>
+            <p><?= bersihkan($pesanEdit); ?></p>
+            <?php endif; ?>
 
             <article id="hasilKontak" class="submission-result" aria-live="polite">
                 <h3>Data Kontak dari Basis Data</h3>
@@ -486,7 +493,7 @@ switch ($programStudi) {
                     <!-- Data kontak ditampilkan di sini. -->
                     <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
                     <!-- P13 -->
-<p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+                    <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
                     <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
                     <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
                     <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
