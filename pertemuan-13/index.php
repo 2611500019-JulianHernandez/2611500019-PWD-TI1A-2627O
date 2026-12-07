@@ -244,6 +244,11 @@ $recordDitemukan = ($dataEdit !== null);
 // Menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
+// Mengubah data minat dari database menjadi larik.
+$minatForm = $recordDitemukan
+	? array_map("trim", explode(",", $dataEdit["minat"]))
+	: ($oldInput["minat"] ?? []);
+
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
 $nim = "2611500019";
@@ -408,7 +413,7 @@ switch ($programStudi) {
                     <label for="nama">Nama Lengkap</label><br />
 
                     <input class="input-form" type="text" id="nama" name="nama"
-                        value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" placeholder="Masukkan nama lengkap"
+                        value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" placeholder="Masukkan nama lengkap"
                         minlength="3" maxlength="50" required />
                 </div>
 
@@ -416,7 +421,7 @@ switch ($programStudi) {
                     <label for="email">Email</label><br />
 
                     <input class="input-form" type="email" id="email" name="email"
-                        value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" placeholder="nama@email.com"
+                        value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" placeholder="nama@email.com"
                         required />
                 </div>
 
@@ -424,14 +429,14 @@ switch ($programStudi) {
                     <label for="semester">Semester</label><br />
 
                     <input class="input-form" type="number" id="semester" name="semester"
-                        value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" min="1" max="14" required />
+                        value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" min="1" max="14" required />
                 </div>
 
                 <div class="form-group">
                     <label for="tanggal">Tanggal Kunjungan</label><br />
 
                     <input class="input-form" type="date" id="tanggal" name="tanggal"
-                        value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" required />
+                        value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" required />
                 </div>
 
                 <div class="form-group">
@@ -472,7 +477,7 @@ switch ($programStudi) {
                     <label for="pesan">Pesan</label><br />
 
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda"
-                        required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+                        required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
                 <button type="submit">Kirim</button>
