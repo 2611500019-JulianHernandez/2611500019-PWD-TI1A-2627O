@@ -346,3 +346,13 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## H.1 Memahami Pola PRG
+
+- Pengiriman: POST; setelah redirect: GET
+- Redirect: `header()`; penghentian: `exit`
+- Pesan sementara: session
+
+**Hasil pemeriksaan aktual:** Pemrosesan POST berada sebelum HTML.
+
+**Status:** Selesai
