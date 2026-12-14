@@ -285,3 +285,15 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Tabel: `tbl_kontak_2611500019`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi: `WHERE id = ?`
+- Minat digabung dengan `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:** Nama kolom sesuai struktur tabel.
+
+**Status:** Selesai
