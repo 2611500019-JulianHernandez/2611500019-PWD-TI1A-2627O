@@ -368,3 +368,12 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## H.3 Pemertahanan Konteks Edit
+
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan saat gagal: Ya
+
+**Catatan hasil pemeriksaan:** Semester `0` pada record ID 4 kembali ke `index.php?id=4#contact`.
+
+**Status:** Selesai
