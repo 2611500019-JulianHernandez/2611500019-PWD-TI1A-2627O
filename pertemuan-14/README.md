@@ -121,3 +121,14 @@ Materi yang telah dipelajari:
 **Hasil pemeriksaan aktual:** Pada baseline, mode edit menampilkan data lama dan memakai `onsubmit="return false;"`. Mode tambah memiliki tombol Kirim dan Batal.
 
 **Status pemeriksaan:** Selesai
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+
+- Berkas: `index.php`
+- Lokasi perubahan: elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+
+**Hasil pemeriksaan aktual:** Atribut pencegah pengiriman sudah tidak ada pada elemen formulir.
+
+**Status:** Selesai
