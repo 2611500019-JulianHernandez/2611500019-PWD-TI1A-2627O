@@ -171,3 +171,16 @@ Materi yang telah dipelajari:
 **Hasil pemeriksaan aktual:** Blok pemrosesan formulir hanya dijalankan untuk permintaan POST.
 
 **Status:** Selesai
+
+## E.2 Pemeriksaan Aksi Formulir
+
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: session, redirect, dan `exit`
+
+**Hasil pemeriksaan aktual:** Kode berada di awal blok POST dan nilainya sesuai dengan hidden input.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
