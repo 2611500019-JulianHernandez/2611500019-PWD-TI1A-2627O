@@ -107,3 +107,17 @@ Materi yang telah dipelajari:
 **Catatan pengujian D sampai J:** pengujian dijalankan otomatis dengan bantuan Claude (PHP 8.3, MariaDB 10.11, Chromium) memakai data ekspor basis data P13.
 
 **Status pembelajaran:** Selesai
+
+## D.1 Pemeriksaan Struktur Formulir Edit
+
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+
+**Hasil pemeriksaan aktual:** Pada baseline, mode edit menampilkan data lama dan memakai `onsubmit="return false;"`. Mode tambah memiliki tombol Kirim dan Batal.
+
+**Status pemeriksaan:** Selesai
