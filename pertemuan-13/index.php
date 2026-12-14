@@ -237,9 +237,13 @@ unset(
 	$_SESSION["old_input"]
 );
 
-// P13: Menentukan mode formulir dan status record.
+// P13 (H.1): Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
+
+// P13 (H.2-H.3): Formulir tampil pada mode tambah, atau pada mode edit
+// hanya jika record ditemukan (ID tidak valid/tidak ditemukan: formulir disembunyikan).
+$tampilkanForm = !$modeEdit || $recordDitemukan;
 
 // Menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
@@ -407,6 +411,12 @@ switch ($programStudi) {
             </p>
             <?php endif; ?>
 
+            <?php if ($tampilkanForm): ?>
+            <!-- P13 (I.1): Judul dibedakan antara mode tambah dan edit. -->
+            <h3 class="judul-form">
+                <?= $modeEdit ? "Formulir Edit Data Kontak" : "Formulir Kontak"; ?>
+            </h3>
+
             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
                 action="index.php" method="post" novalidate
@@ -493,31 +503,37 @@ switch ($programStudi) {
                 <?php endif; ?>
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
             </form>
+            <?php endif; ?>
 
-            <?php if (isset($_GET["id"])): ?>
-            <p><?= bersihkan($pesanEdit); ?></p>
+            <!-- P13 (I.2): Pesan hasil pemilihan data dengan gaya sukses/gagal. -->
+            <?php if ($modeEdit): ?>
+            <p class="pesan-edit <?= $recordDitemukan ? 'pesan-sukses' : 'pesan-gagal'; ?>">
+                <?= bersihkan($pesanEdit); ?>
+            </p>
             <?php endif; ?>
 
             <article id="hasilKontak" class="submission-result" aria-live="polite">
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (count($dataKontak) > 0): ?>
-                <!-- Perulangan foreach untuk menampilkan data kontak. -->
-                <?php foreach ($dataKontak as $data): ?>
-                <section>
-                    <!-- Data kontak ditampilkan di sini. -->
-                    <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-                    <!-- P13 -->
-                    <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
-                    <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
-                    <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
-                    <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
-                    <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
-                    <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
-                    <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
-                    <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
-                    <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
-                </section>
-                <?php endforeach; ?>
+                <!-- P13 (I.3): Data kontak disajikan dalam bentuk kartu. -->
+                <div class="daftar-kartu">
+                    <?php foreach ($dataKontak as $data): ?>
+                    <?php $kartuAktif = $recordDitemukan && (int) $data["id"] === (int) $dataEdit["id"]; ?>
+                    <section class="kartu-kontak <?= $kartuAktif ? 'kartu-aktif' : ''; ?>">
+                        <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                        <!-- P13 -->
+                        <p><a class="tombol-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+                        <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+                        <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+                        <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+                        <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+                        <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+                        <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+                        <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+                        <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+                    </section>
+                    <?php endforeach; ?>
+                </div>
                 <?php else: ?>
                 <p>Belum ada data kontak yang tersimpan.</p>
                 <?php endif; ?>

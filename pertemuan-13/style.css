@@ -232,6 +232,78 @@ footer p {
   margin-left: 20px;
 }
 
+/* ===== P13 (Bagian I): tampilan formulir edit dan kartu data kontak ===== */
+
+/* I.1-I.2: formulir tambah dan edit dibedakan */
+.judul-form {
+  margin: 16px 0 8px;
+}
+
+.form-edit {
+  background: #f4f8ff;
+  border-left: 4px solid #1a4a8a;
+  padding: 12px 16px;
+}
+
+.form-tambah {
+  border-left: 4px solid transparent;
+}
+
+/* Pesan hasil pemilihan data */
+.pesan-edit {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.pesan-sukses {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.pesan-gagal {
+  background: #fdecea;
+  color: #b71c1c;
+}
+
+/* I.3: data kontak dalam bentuk kartu */
+.daftar-kartu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.kartu-kontak {
+  background: #ffffff;
+  border: 1px solid #d0d7e2;
+  border-radius: 6px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.kartu-kontak p {
+  margin: 4px 0;
+}
+
+.kartu-aktif {
+  border-color: #1a4a8a;
+  box-shadow: 0 0 0 2px rgba(26, 74, 138, 0.25);
+}
+
+.tombol-edit {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #1a4a8a;
+  color: #ffffff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.tombol-edit:hover {
+  background: #0f3568;
+}
+
 /* Layout untuk viewport yang lebih lebar */
 @media (min-width: 768px) {
   nav {
@@ -261,26 +333,17 @@ footer p {
   .nav-toggle {
     display: none;
   }
-
-  .form-feedback-success {
-  padding: 12px 16px;
-  margin: 16px 0;
-  color: #166534;
-  background-color: #dcfce7;
-  border: 1px solid #86efac;
-  border-radius: 6px;
 }
 
-.form-feedback-error {
-  padding: 12px 16px;
-  margin: 16px 0;
-  color: #991b1b;
-  background-color: #fee2e2;
-  border: 1px solid #fca5a5;
-  border-radius: 6px;
+/* I.4: tata letak kartu untuk berbagai ukuran layar */
+@media (max-width: 900px) {
+  .daftar-kartu {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.form-feedback-error li {
-  margin-left: 20px;
-}
+@media (max-width: 600px) {
+  .daftar-kartu {
+    grid-template-columns: 1fr;
+  }
 }
