@@ -395,3 +395,14 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:** Tidak ada.
