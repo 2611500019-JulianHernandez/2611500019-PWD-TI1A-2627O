@@ -184,3 +184,15 @@ Materi yang telah dipelajari:
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## E.3 Validasi Primary Key
+
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT`, batas minimum `1`
+- Penanganan tidak valid: session, redirect, dan `exit`
+
+**Hasil pemeriksaan aktual:** Validasi berada setelah pemeriksaan aksi dan hanya dijalankan untuk aksi `update`.
+
+**Status:** Selesai
