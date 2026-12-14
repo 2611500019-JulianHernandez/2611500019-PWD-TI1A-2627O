@@ -491,3 +491,18 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 - Perintah pengujian sementara: sudah dihapus
 
 **Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+
+**Data record yang diuji:** ID 4. Nama sebelum dan sesudah: Julian Hernandez (yang diubah semester dan pesan).
+
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data: Sesuai
+
+**Catatan hasil pengujian:** Semester berubah dari 1 ke 2 dan pesan menjadi "Uji UPDATE P14". Record lain tidak berubah, dan data tetap ada setelah halaman dimuat ulang. CREATE juga tetap berfungsi.
+
+**Status:** Berhasil
+
+**Catatan kendala:** Tidak ada.
