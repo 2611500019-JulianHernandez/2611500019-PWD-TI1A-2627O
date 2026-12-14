@@ -406,3 +406,14 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status pemeriksaan:** Sesuai
 
 **Catatan kendala:** Tidak ada.
+
+## I.2 Pengambilan Nilai Masukan dari Session
+
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan: Sesuai
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:** Tidak ada.
