@@ -313,11 +313,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
+// Menghapus data sementara agar hanya ditampilkan satu kali.
 unset(
 	$_SESSION["form_errors"],
 	$_SESSION["status_validasi"],
-	$_SESSION["old_input"]
+	$_SESSION["old_input"],
+	$_SESSION["blokir_form"]
 );
 
 // P13 (H.1): Menentukan mode formulir dan status record.

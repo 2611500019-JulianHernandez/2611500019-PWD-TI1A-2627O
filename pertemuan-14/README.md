@@ -385,3 +385,13 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 - Posisi pesan: Sebelum formulir
 
 **Status:** Selesai
+
+## H.5 Pengelolaan Flash Message dan Session
+
+- Pengambilan `form_errors`, `status_validasi`, `old_input`, `blokir_form`: Sesuai
+- Penghapusan session setelah diambil: Sesuai
+- `hasOldInput`: ditambahkan pada tahap I.2
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
