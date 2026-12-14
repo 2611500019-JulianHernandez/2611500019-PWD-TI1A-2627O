@@ -147,3 +147,16 @@ Materi yang telah dipelajari:
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+
+- Mode tambah: tombol Kirim dan Batal ditampilkan.
+- Mode edit: tombol Simpan Perubahan dan tautan Batal ditampilkan.
+- Tujuan tautan Batal: sesuai (`index.php#contact`).
+- Record tidak ditemukan: tombol pengiriman tidak ditampilkan.
+
+**Catatan hasil pengujian:** Tombol pada kedua mode sudah sesuai.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
