@@ -427,3 +427,24 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status pemeriksaan:** Sesuai
 
 **Catatan kendala:** Tidak ada.
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+**Data record yang diuji:** ID 4, Julian Hernandez
+
+| Elemen formulir | Hasil tampilan |
+| --- | --- |
+| Nama | Sesuai |
+| Email | Sesuai |
+| Semester | Sesuai |
+| Tanggal | Sesuai |
+| Radio jenis pesan | Sesuai |
+| Checkbox minat | Sesuai |
+| Select program studi | Sesuai |
+| Pesan | Sesuai |
+
+**Catatan hasil pengujian:** Dengan semester `0`, seluruh masukan tampil kembali dan data di database tidak berubah.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:** Tidak ada.
