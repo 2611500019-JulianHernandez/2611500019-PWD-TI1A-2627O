@@ -330,3 +330,19 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Hasil pemeriksaan aktual:** Eksekusi dilakukan setelah parameter diikat.
 
 **Status:** Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+- Record tidak ditemukan: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 dipertahankan: Ya
+
+**Catatan hasil pemeriksaan:** Kegagalan persiapan dan eksekusi kueri diperiksa dari kode, tidak disimulasikan.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
