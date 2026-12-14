@@ -196,3 +196,18 @@ Materi yang telah dipelajari:
 **Hasil pemeriksaan aktual:** Validasi berada setelah pemeriksaan aksi dan hanya dijalankan untuk aksi `update`.
 
 **Status:** Selesai
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
+
+**Catatan hasil pemeriksaan:** Aksi `hapus` dan ID `abc` yang dikirim lewat POST ditolak tanpa mengubah data.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
