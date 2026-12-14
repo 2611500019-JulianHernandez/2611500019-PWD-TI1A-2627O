@@ -417,3 +417,13 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status pemeriksaan:** Sesuai
 
 **Catatan kendala:** Tidak ada.
+
+## I.3 Penentuan Sumber Nilai Formulir
+
+- `$nilaiForm` memakai `$dataEdit` jika record ditemukan tanpa old input: Sesuai
+- `$nilaiForm` memakai `$oldInput` jika tersedia: Sesuai
+- `$minatForm` memakai sumber yang sesuai: Sesuai
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:** Tidak ada.
