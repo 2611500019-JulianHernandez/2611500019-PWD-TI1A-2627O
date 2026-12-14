@@ -499,6 +499,7 @@ switch ($programStudi) {
             </p>
             <?php endif; ?>
 
+            <?php if (!$blokirForm): ?>
             <?php if ($tampilkanForm): ?>
             <!-- P13 (I.1): Judul dibedakan antara mode tambah dan edit. -->
             <h3 class="judul-form">
@@ -595,6 +596,7 @@ switch ($programStudi) {
                 <?php endif; ?>
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
             </form>
+            <?php endif; ?>
             <?php endif; ?>
 
             <!-- P13 (I.2): Pesan hasil pemilihan data dengan gaya sukses/gagal. -->

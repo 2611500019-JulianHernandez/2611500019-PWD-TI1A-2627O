@@ -481,3 +481,13 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 - Mode tambah: tombol Kirim dan Batal ditampilkan.
 
 **Status:** Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+
+- Kondisi penampilan: `if (!$blokirForm)`
+- Kondisi normal: formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: formulir disembunyikan
+- Setelah perintah sementara dihapus: formulir ditampilkan
+- Perintah pengujian sementara: sudah dihapus
+
+**Status:** Selesai
