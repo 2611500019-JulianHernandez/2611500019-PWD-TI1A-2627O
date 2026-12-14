@@ -319,3 +319,14 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Hasil pemeriksaan aktual:** Urutan variabel sesuai urutan placeholder.
 
 **Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Pesan berhasil: `status_validasi`; pesan gagal: `form_errors`
+- Nilai masukan: `old_input`
+- Penutupan statement: `mysqli_stmt_close()`
+
+**Hasil pemeriksaan aktual:** Eksekusi dilakukan setelah parameter diikat.
+
+**Status:** Selesai
