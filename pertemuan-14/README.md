@@ -377,3 +377,11 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Catatan hasil pemeriksaan:** Semester `0` pada record ID 4 kembali ke `index.php?id=4#contact`.
 
 **Status:** Selesai
+
+## H.4 Penampilan Flash Message
+
+- Pesan kesalahan: Tersedia
+- Pesan keberhasilan: Tersedia
+- Posisi pesan: Sebelum formulir
+
+**Status:** Selesai
