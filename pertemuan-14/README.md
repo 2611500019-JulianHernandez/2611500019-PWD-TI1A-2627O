@@ -66,3 +66,23 @@ P14.
 **Catatan kendala:**
 [Tidak ada]
 
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500019`
+- Nama tabel: `tbl_kontak_2611500019`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya]
+- Jumlah record saat pemeriksaan: [7]
+- Record yang tersedia untuk pengujian: [7]
+**Hasil pemeriksaan:**
+- Basis data tersedia: [Ya]
+- Tabel kontak tersedia: [Ya]
+- Struktur atribut sesuai: [Ya]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
+- Record kontak tersedia : [Ya]
+**Catatan hasil pemeriksaan:**
+[Basis data dan tabel kontak tersedia. Atribut id bertipe INT sebagai primary key dengan AUTO_INCREMENT. Tabel memiliki ___ record dengan ID ___ yang dapat digunakan untuk pengujian.]
+**Status pemeriksaan:** [Berhasil]
+**Catatan kendala:**
+[Tidak ada]
+
