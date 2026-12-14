@@ -200,7 +200,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
-	// Menyimpan isian lama.
+	// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
 	$oldInput = [
 		"nama" => $nama,
 		"email" => $email,

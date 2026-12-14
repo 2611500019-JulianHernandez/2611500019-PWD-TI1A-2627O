@@ -249,3 +249,14 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## F.4 Penyusunan Nilai Masukan
+
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+
+**Hasil pemeriksaan aktual:** Larik memuat nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
