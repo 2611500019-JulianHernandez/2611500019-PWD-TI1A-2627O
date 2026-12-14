@@ -448,3 +448,18 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status pengujian:** Berhasil
 
 **Catatan kendala:** Tidak ada.
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+
+**Primary key tidak valid** (ID `abc`): pesan kesalahan ditampilkan, formulir diblokir.
+
+**Record tidak ditemukan** (ID `999`):
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Tidak ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+
+**Catatan hasil pengujian:** Formulir disembunyikan untuk record yang tidak ada (perilaku dari P13).
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:** Tidak ada.
