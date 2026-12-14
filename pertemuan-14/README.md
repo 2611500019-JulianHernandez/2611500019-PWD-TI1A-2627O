@@ -260,3 +260,15 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session: `form_errors` dan `old_input`
+- Pesan keberhasilan lama dihapus dengan `unset($_SESSION["status_validasi"])`
+
+**Hasil pemeriksaan aktual:** Percabangan `if / elseif / else` memisahkan kesalahan validasi, UPDATE, dan CREATE.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
