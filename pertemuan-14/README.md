@@ -356,3 +356,15 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Hasil pemeriksaan aktual:** Pemrosesan POST berada sebelum HTML.
 
 **Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+
+- Variabel: `$updateGagal`
+- UPDATE gagal: `index.php?id={id}#contact`
+- UPDATE berhasil: `index.php#contact`
+
+**Hasil pemeriksaan aktual:** Hanya ada satu redirect di akhir blok POST.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
