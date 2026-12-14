@@ -132,3 +132,18 @@ Materi yang telah dipelajari:
 **Hasil pemeriksaan aktual:** Atribut pencegah pengiriman sudah tidak ada pada elemen formulir.
 
 **Status:** Selesai
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+
+- Berkas: `index.php`
+- Lokasi penambahan: setelah elemen pembuka `<form>`
+- Input tersembunyi `aksi`: Sudah ditambahkan
+- Input tersembunyi `id` pada mode edit: Sudah ditambahkan
+
+**Hasil pemeriksaan formulir edit:** `aksi` = update, `id` = 4.
+
+**Hasil pemeriksaan formulir tambah:** `aksi` = tambah.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
