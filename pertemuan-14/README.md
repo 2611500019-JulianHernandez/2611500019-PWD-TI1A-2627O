@@ -463,3 +463,13 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status pengujian:** Berhasil
 
 **Catatan kendala:** Tidak ada.
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+
+- Formulir tambah: `aksi` = tambah, primary key tidak dikirimkan
+- Formulir edit: `aksi` = update, primary key = 4
+- Record tidak ditemukan: aksi UPDATE dan primary key tidak dikirimkan
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
