@@ -81,8 +81,29 @@ P14.
 - Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
 - Record kontak tersedia : [Ya]
 **Catatan hasil pemeriksaan:**
-[Basis data dan tabel kontak tersedia. Atribut id bertipe INT sebagai primary key dengan AUTO_INCREMENT. Tabel memiliki ___ record dengan ID ___ yang dapat digunakan untuk pengujian.]
+[Basis data dan tabel kontak tersedia. Atribut id bertipe INT sebagai primary key dengan AUTO_INCREMENT. Tabel memiliki 7 record dan record dengan ID 7 dapat digunakan untuk pengujian.]
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 [Tidak ada]
 
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+
+Materi yang telah dipelajari:
+
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post-Redirect-Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+
+**Hasil pemahaman:** Data formulir edit dikirim melalui POST, lalu aksi dan primary key diperiksa. Data dinormalisasi dan divalidasi, keberadaan record dicek, kemudian UPDATE dijalankan. Setelah itu dilakukan redirect dan hasilnya dibaca kembali melalui READ. Jika gagal, masukan disimpan di session.
+
+**Perubahan kode:** Belum ada pada tahap ini.
+
+**Catatan pengujian D sampai J:** pengujian dijalankan otomatis dengan bantuan Claude (PHP 8.3, MariaDB 10.11, Chromium) memakai data ekspor basis data P13.
+
+**Status pembelajaran:** Selesai
