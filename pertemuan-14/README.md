@@ -272,3 +272,16 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Variabel: `$sqlCek`, `$stmtCek`, `$recordAda`
+- Tabel: `tbl_kontak_2611500019`
+- Kondisi: `WHERE id = ?`
+- Parameter: `$idUpdate` bertipe `i`
+
+**Hasil pemeriksaan aktual:** Primary key diikat sebagai parameter, tidak digabung ke teks SQL.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
