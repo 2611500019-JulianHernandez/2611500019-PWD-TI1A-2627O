@@ -297,3 +297,14 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Hasil pemeriksaan aktual:** Nama kolom sesuai struktur tabel.
 
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:** Hasil persiapan disimpan pada `$stmtUpdate`.
+
+**Status:** Selesai
