@@ -211,3 +211,18 @@ Materi yang telah dipelajari:
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## F.1 Pengambilan Data Masukan Formulir
+
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+
+**Hasil pemeriksaan aktual:** Semua elemen formulir diambil melalui `$_POST`.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.
