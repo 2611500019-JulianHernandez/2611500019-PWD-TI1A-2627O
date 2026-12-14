@@ -473,3 +473,11 @@ Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, min
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+
+- Record ditemukan: data awal, tombol Simpan Perubahan, dan tautan Batal ditampilkan.
+- Record tidak ditemukan: pesan ditampilkan, tombol pengiriman tidak ditampilkan.
+- Mode tambah: tombol Kirim dan Batal ditampilkan.
+
+**Status:** Selesai
