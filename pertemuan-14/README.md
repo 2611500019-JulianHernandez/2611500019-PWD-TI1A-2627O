@@ -239,3 +239,13 @@ Materi yang telah dipelajari:
 **Status:** Selesai
 
 **Catatan kendala:** Tidak ada.
+
+## F.3 Validasi Data Masukan
+
+Validasi sisi peladen memeriksa nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+
+**Hasil pemeriksaan aktual:** Kedelapan aturan sesuai modul dan tidak ada validasi ganda.
+
+**Status:** Selesai
+
+**Catatan kendala:** Tidak ada.

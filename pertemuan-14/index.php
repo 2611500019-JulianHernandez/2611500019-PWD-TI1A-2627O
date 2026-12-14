@@ -185,6 +185,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Jenis pesan tidak valid.";
 	}
 
+	// Validasi topik yang diminati.
+	if (count($minatValid) === 0) {
+		$errors[] = "Pilih minimal satu topik yang diminati.";
+	}
+
 	// Validasi program studi.
 	if (!in_array($prodi, ["SI", "TI"], true)) {
 		$errors[] = "Program studi tidak valid.";
@@ -193,11 +198,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	// Validasi pesan.
 	if ($pesan === "" || strlen($pesan) > 300) {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
-	}
-
-	// Validasi topik yang diminati.
-	if (count($minatValid) === 0) {
-		$errors[] = "Pilih minimal satu topik yang diminati.";
 	}
 
 	// Menyimpan isian lama.
