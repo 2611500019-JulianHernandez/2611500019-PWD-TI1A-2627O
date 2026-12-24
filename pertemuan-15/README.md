@@ -144,3 +144,11 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 
 **Catatan basis data:** `hasildbpertemuan15.sql` adalah salinan ekspor P14, bukan ekspor baru dari phpMyAdmin,
 karena record uji sudah dihapus dan 7 record lama tidak berubah. Ekspor ulang setelah pengujian di Laragon.
+
+### H. Persiapan UAS
+- Ruang lingkup: Pengembangan aplikasi CRUD satu tabel.
+- Materi: HTML, CSS, PHP, MySQLi, validasi, session, PRG, dan Git/GitHub.
+- Durasi UAS: 100 menit.
+- Lingkungan pengerjaan: Laragon dan localhost.
+- Pengumpulan: Repositori GitHub dan LMS.
+- Status: [Belum diperiksa oleh mahasiswa]
