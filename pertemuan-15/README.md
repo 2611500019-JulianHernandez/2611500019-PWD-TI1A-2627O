@@ -95,3 +95,9 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 - Tujuan penghapusan: Satu record pada tabel `tbl_kontak_2611500019`.
 - Perubahan kode: Belum dilakukan pada tahap ini.
 - Status: Alur operasi DELETE telah dipahami.
+
+### D.1 Menambahkan Aksi DELETE
+- Berkas: `index.php`
+- Lokasi: Pemeriksaan daftar aksi formulir POST.
+- Aksi yang diizinkan: `tambah`, `update`, dan `hapus`.
+- Status: Selesai.
