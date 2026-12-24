@@ -83,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$idUpdate = null;
 
 	// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
-	// P15: Menambahkan aksi hapus.
+	// P15: menambahkan aksi hapus
 	if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
 		$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
 		$_SESSION["blokir_form"] = true;
@@ -100,7 +100,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			$_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
 			unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
 		} else {
-			// P15: Menghapus satu record berdasarkan primary key.
 			$sqlDelete = "DELETE FROM tbl_kontak_2611500019 WHERE id = ?";
 			$stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
 
@@ -127,7 +126,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			}
 		}
 
-		// P15: PRG; kembali ke halaman READ.
 		header("Location: index.php#contact");
 		exit;
 	}
