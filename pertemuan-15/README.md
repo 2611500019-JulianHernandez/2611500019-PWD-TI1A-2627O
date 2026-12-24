@@ -29,3 +29,18 @@ tabel tidak termasuk dalam pembahasan P15.
 
 **Catatan pengujian:** pemeriksaan dan pengujian dijalankan otomatis dengan bantuan Claude (PHP 8.3 server bawaan,
 MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
+
+## B.1 Pemeriksaan Artefak P14
+- Direktori sumber: `pertemuan - 14/`
+- Status aplikasi: [Dapat dijalankan]
+- Fitur READ: [Data berhasil ditampilkan]
+- Fitur CREATE: [Berhasil]
+- Fitur UPDATE: [Berhasil]
+- Fitur DELETE: Belum tersedia pada baseline P14.
+
+**Catatan hasil pemeriksaan:**
+[Halaman menampilkan 7 record. Data uji berhasil ditambahkan lalu diubah, dan pesan keberhasilan tampil. Basis data uji dikembalikan ke kondisi awal setelahnya.]
+
+**Status pemeriksaan:** [Berhasil]
+
+**Catatan kendala:** [MariaDB tidak mengenal collation `utf8mb4_0900_ai_ci`, sehingga pada salinan SQL untuk pengujian diganti `utf8mb4_unicode_ci`.]
