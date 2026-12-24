@@ -44,3 +44,25 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 **Status pemeriksaan:** [Berhasil]
 
 **Catatan kendala:** [MariaDB tidak mengenal collation `utf8mb4_0900_ai_ci`, sehingga pada salinan SQL untuk pengujian diganti `utf8mb4_unicode_ci`.]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia]
+- `fungsi.php`: [Tersedia]
+- `koneksi.php`: [Tersedia]
+- `script.js`: [Tersedia]
+- `style.css`: [Tersedia]
+- `README.md`: [Tersedia]
+- `hasildbpertemuan14.sql` (baseline): [Tersedia pada `pertemuan - 14/`]
+- Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia]
+
+**Hasil pemeriksaan layanan:**
+- Apache: [Tidak diperiksa; pengujian memakai server bawaan PHP]
+- MySQL: [Diganti MariaDB 10.11, berjalan]
+
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses]
+- Tampilan profil dan navigasi: [Halaman dan foto profil termuat]
+- Penyajian data kontak: [Data berhasil ditampilkan]
+
+**Status pemeriksaan:** [Berhasil untuk lingkungan uji; Laragon belum diperiksa]
