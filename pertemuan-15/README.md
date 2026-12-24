@@ -127,3 +127,20 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 - Penampilan pesan: Menggunakan mekanisme flash message P14.
 - Pengujian fungsional: Dilakukan pada tahap G.
 - Status: Pemeriksaan kode selesai.
+
+### G. Menambahkan Formulir DELETE
+- Berkas: `index.php` dan `style.css`.
+- Formulir: POST dengan nilai `aksi` dan `id`.
+- Konfirmasi: JavaScript `confirm()`.
+- Tampilan: Tombol Edit (oranye) dan Delete (merah) pada setiap record; aturan `.tombol-edit` P14 yang tidak terpakai dihapus.
+- Pengujian pembatalan penghapusan: Berhasil.
+- Pengujian penghapusan dan pesan flash: Berhasil.
+- Pemeriksaan data setelah halaman dimuat ulang: Berhasil.
+- Pengujian validasi primary key (`abc`, `0`, `-1`, `1.5`, kosong, tanpa `id`, larik): Ditolak, data tidak berubah.
+- Pengujian ID tidak ada (`999`): Pesan data tidak ditemukan.
+- Pengujian permintaan GET: Tidak menghapus data.
+- Siklus CRUD: CREATE, READ, UPDATE, dan DELETE berhasil pada satu record uji; 7 record lama tidak berubah.
+- Status: Selesai.
+
+**Catatan basis data:** `hasildbpertemuan15.sql` adalah salinan ekspor P14, bukan ekspor baru dari phpMyAdmin,
+karena record uji sudah dihapus dan 7 record lama tidak berubah. Ekspor ulang setelah pengujian di Laragon.
