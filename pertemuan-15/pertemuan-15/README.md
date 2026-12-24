@@ -17,8 +17,9 @@ Ruang lingkup pengembangan meliputi:
 6. Integrasi dan pengujian CREATE, READ, UPDATE, dan DELETE pada satu tabel.
 7. Identifikasi dan perbaikan galat serta pembaruan dokumentasi.
 8. Pengelolaan perkembangan kode menggunakan Git/GitHub.
-Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data lebih dari satu tabel
-tidak termasuk dalam pembahasan P15.
+
+Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data lebih dari satu
+tabel tidak termasuk dalam pembahasan P15.
 ## Catatan Tahapan Pengembangan
 **Tahap A – Pendahuluan**
 - Posisi P15: Melanjutkan aplikasi P14 dengan menambahkan operasi DELETE dan mengintegrasikan CRUD.
@@ -26,29 +27,65 @@ tidak termasuk dalam pembahasan P15.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
 
-**Catatan pengujian:** pengujian pada dokumen ini dijalankan otomatis dengan bantuan Claude (PHP 8.3, MariaDB 10.11, Chromium, server bawaan PHP) memakai data SQL P14. Pengujian di Laragon **belum dilakukan**.
+**Catatan pengujian:** pemeriksaan dan pengujian dijalankan otomatis dengan bantuan Claude (PHP 8.3 server bawaan,
+MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 
 ## B.1 Pemeriksaan Artefak P14
 - Direktori sumber: `pertemuan - 14/`
+- Status aplikasi: [Dapat dijalankan]
+- Fitur READ: [Data berhasil ditampilkan]
+- Fitur CREATE: [Berhasil]
+- Fitur UPDATE: [Berhasil]
 - Fitur DELETE: Belum tersedia pada baseline P14.
 
-**Catatan hasil pemeriksaan:** Kode P14 diperiksa: CREATE, READ, dan UPDATE tersedia, DELETE belum ada.
+**Catatan hasil pemeriksaan:**
+[Halaman menampilkan 7 record. Data uji berhasil ditambahkan lalu diubah, dan pesan keberhasilan tampil. Basis data uji dikembalikan ke kondisi awal setelahnya.]
 
-## B.2 Pemeriksaan Struktur Direktori
-- `index.php`, `fungsi.php`, `koneksi.php`, `script.js`, `style.css`, `README.md`: Tersedia
-- `hasildbpertemuan15.sql`: Tersedia
-- Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
-- Layanan Apache dan MySQL (Laragon): [Tersedia]
-- Alamat aplikasi P15: [http://localhost:8080/PWD/2627o/ti1a/2611500019-PWD-TI1A-2627O/pertemuan-15/pertemuan-15/]
+**Status pemeriksaan:** [Berhasil]
+
+**Catatan kendala:** [MariaDB tidak mengenal collation `utf8mb4_0900_ai_ci`, sehingga pada salinan SQL untuk pengujian diganti `utf8mb4_unicode_ci`.]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia]
+- `fungsi.php`: [Tersedia]
+- `koneksi.php`: [Tersedia]
+- `script.js`: [Tersedia]
+- `style.css`: [Tersedia]
+- `README.md`: [Tersedia]
+- `hasildbpertemuan14.sql` (baseline): [Tersedia pada `pertemuan - 14/`]
+- Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia]
+
+**Hasil pemeriksaan layanan:**
+- Apache: [Tidak diperiksa; pengujian memakai server bawaan PHP]
+- MySQL: [Diganti MariaDB 10.11, berjalan]
+
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses]
+- Tampilan profil dan navigasi: [Halaman dan foto profil termuat]
+- Penyajian data kontak: [Data berhasil ditampilkan]
+
+**Status pemeriksaan:** [Berhasil untuk lingkungan uji; Laragon belum diperiksa]
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 - Nama basis data: `db_pwd_2611500019`
 - Nama tabel: `tbl_kontak_2611500019`
-- Atribut primary key: `id` (`INT`, `AUTO_INCREMENT`)
-- Jumlah record pada SQL: 7 (ID 1 sampai 7)
-- Perubahan struktur basis data: Tidak ada
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya]
+- Jumlah record saat pemeriksaan: [7]
+- Record yang tersedia untuk pengujian: [ID 1 sampai 7]
 
-**Catatan:** `hasildbpertemuan15.sql` berisi data yang sama dengan SQL P14. Ekspor ulang setelah praktik di Laragon agar memuat data terbaru. Untuk pengujian di MariaDB, collation `utf8mb4_0900_ai_ci` diganti sementara pada salinan uji.
+**Hasil pemeriksaan:**
+- Basis data tersedia: [Ya]
+- Tabel kontak tersedia: [Ya]
+- Struktur atribut sesuai: [Ya]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
+- Record kontak tersedia: [Ya]
+
+**Status pemeriksaan:** [Berhasil]
+
+**Catatan kendala:** [Tidak ada]
 
 ### Tahap C – Memahami Konsep dan Alur Operasi DELETE
 - Operasi: DELETE berdasarkan primary key (`id`).
@@ -56,6 +93,8 @@ tidak termasuk dalam pembahasan P15.
 - Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
 - Penanganan hasil: PRG dan flash message berbasis session.
 - Tujuan penghapusan: Satu record pada tabel `tbl_kontak_2611500019`.
+- Perubahan kode: Belum dilakukan pada tahap ini.
+- Status: Alur operasi DELETE telah dipahami.
 
 ### D.1 Menambahkan Aksi DELETE
 - Berkas: `index.php`
@@ -67,30 +106,44 @@ tidak termasuk dalam pembahasan P15.
 - Berkas: `index.php`
 - Variabel: `$idInput` dan `$idHapus`.
 - Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`.
-- Pengujian fungsional: ID `abc`, `0`, dan `-1` ditolak tanpa menghapus data.
+- Status: Kode validasi telah ditambahkan.
+- Pengujian fungsional: Dilakukan pada tahap G.
 
 ### E. Menjalankan Operasi DELETE
+- Berkas: `index.php`
 - Kueri: `DELETE FROM tbl_kontak_2611500019 WHERE id = ?`.
-- Pemrosesan: MySQLi Prepared Statement, parameter `$idHapus` bertipe integer.
+- Pemrosesan: MySQLi Prepared Statement.
+- Parameter: `$idHapus` dengan tipe integer.
 - Pemeriksaan hasil: `mysqli_stmt_affected_rows()`.
+- Penanganan hasil: Pesan keberhasilan atau kesalahan melalui session.
 - Penutupan statement: `mysqli_stmt_close()`.
-- ID `999` (tidak ada): pesan "Data tidak ditemukan atau tidak ada data yang dihapus."
-- Kegagalan persiapan dan eksekusi kueri diperiksa dari kode, tidak disimulasikan.
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Kode DELETE telah ditambahkan.
 
 ### F. Menerapkan PRG dan Flash Message
 - Pengalihan: `index.php#contact` setelah pemrosesan DELETE.
 - Pola: Post-Redirect-Get (PRG).
-- Pesan: Keberhasilan dan kesalahan melalui session, hilang setelah halaman dimuat ulang.
+- Pesan: Keberhasilan dan kesalahan melalui session.
+- Penampilan pesan: Menggunakan mekanisme flash message P14.
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Pemeriksaan kode selesai.
 
 ### G. Menambahkan Formulir DELETE
 - Berkas: `index.php` dan `style.css`.
 - Formulir: POST dengan nilai `aksi` dan `id`.
 - Konfirmasi: JavaScript `confirm()`.
-- Tampilan: Tombol Edit dan Delete pada setiap record; CSS `.tombol-edit` yang tidak terpakai dihapus.
+- Tampilan: Tombol Edit (oranye) dan Delete (merah) pada setiap record; aturan `.tombol-edit` P14 yang tidak terpakai dihapus.
 - Pengujian pembatalan penghapusan: Berhasil.
 - Pengujian penghapusan dan pesan flash: Berhasil.
 - Pemeriksaan data setelah halaman dimuat ulang: Berhasil.
-- Siklus CRUD (data uji ID 12: CREATE, READ, UPDATE, DELETE): Berhasil.
+- Pengujian validasi primary key (`abc`, `0`, `-1`, `1.5`, kosong, tanpa `id`, larik): Ditolak, data tidak berubah.
+- Pengujian ID tidak ada (`999`): Pesan data tidak ditemukan.
+- Pengujian permintaan GET: Tidak menghapus data.
+- Siklus CRUD: CREATE, READ, UPDATE, dan DELETE berhasil pada satu record uji; 7 record lama tidak berubah.
+- Status: Selesai.
+
+**Catatan basis data:** `hasildbpertemuan15.sql` adalah salinan ekspor P14, bukan ekspor baru dari phpMyAdmin,
+karena record uji sudah dihapus dan 7 record lama tidak berubah. Ekspor ulang setelah pengujian di Laragon.
 
 ### H. Persiapan UAS
 - Ruang lingkup: Pengembangan aplikasi CRUD satu tabel.
@@ -98,4 +151,4 @@ tidak termasuk dalam pembahasan P15.
 - Durasi UAS: 100 menit.
 - Lingkungan pengerjaan: Laragon dan localhost.
 - Pengumpulan: Repositori GitHub dan LMS.
-- Status: [Persiapan teknis dan materi telah diperiksa.]
+- Status: [Belum diperiksa oleh mahasiswa]
