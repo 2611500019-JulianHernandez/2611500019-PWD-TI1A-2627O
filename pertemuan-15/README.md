@@ -1,5 +1,6 @@
 # PWD – Pertemuan 15 (DELETE melalui POST dan Integrasi CRUD)
 ## Identitas Pengembangan
+- NIM: 2611500019
 - Mata kuliah: Pemrograman Web Dasar
 - Pertemuan: 15
 - Topik: CRUD – DELETE melalui POST dan Persiapan UAS
@@ -27,8 +28,8 @@ tabel tidak termasuk dalam pembahasan P15.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
 
-**Catatan pengujian:** pemeriksaan dan pengujian dijalankan otomatis dengan bantuan Claude (PHP 8.3 server bawaan,
-MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
+**Catatan pengujian:** pemeriksaan awal dijalankan otomatis dengan bantuan Claude (PHP 8.3, MariaDB 10.11,
+Chromium) memakai data ekspor P14. Tambah, edit, batal hapus, dan hapus kemudian diuji ulang di Laragon.
 
 ## B.1 Pemeriksaan Artefak P14
 - Direktori sumber: `pertemuan - 14/`
@@ -57,15 +58,18 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 - Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia]
 
 **Hasil pemeriksaan layanan:**
-- Apache: [Tidak diperiksa; pengujian memakai server bawaan PHP]
-- MySQL: [Diganti MariaDB 10.11, berjalan]
+- Apache: [Berjalan]
+- MySQL: [Berjalan]
+
+**Alamat aplikasi P15:**
+`http://localhost:8080/PWD/2627o/ti1a/2611500019-PWD-TI1A-2627O/pertemuan-15/`
 
 **Hasil pengujian aplikasi:**
 - Halaman utama: [Dapat diakses]
 - Tampilan profil dan navigasi: [Halaman dan foto profil termuat]
 - Penyajian data kontak: [Data berhasil ditampilkan]
 
-**Status pemeriksaan:** [Berhasil untuk lingkungan uji; Laragon belum diperiksa]
+**Status pemeriksaan:** [Berhasil]
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 - Nama basis data: `db_pwd_2611500019`
@@ -73,8 +77,8 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 - Atribut primary key: `id`
 - Tipe data `id`: `INT`
 - `AUTO_INCREMENT`: [Ya]
-- Jumlah record saat pemeriksaan: [7]
-- Record yang tersedia untuk pengujian: [ID 1 sampai 7]
+- Jumlah record saat pemeriksaan: [9]
+- Record yang tersedia untuk pengujian: [ID 1 sampai 9]
 
 **Hasil pemeriksaan:**
 - Basis data tersedia: [Ya]
@@ -142,8 +146,7 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 - Siklus CRUD: CREATE, READ, UPDATE, dan DELETE berhasil pada satu record uji; 7 record lama tidak berubah.
 - Status: Selesai.
 
-**Catatan basis data:** `hasildbpertemuan15.sql` adalah salinan ekspor P14, bukan ekspor baru dari phpMyAdmin,
-karena record uji sudah dihapus dan 7 record lama tidak berubah. Ekspor ulang setelah pengujian di Laragon.
+**Catatan basis data:** `hasildbpertemuan15.sql` diekspor dari phpMyAdmin setelah pengujian di Laragon.
 
 ### H. Persiapan UAS
 - Ruang lingkup: Pengembangan aplikasi CRUD satu tabel.
@@ -151,4 +154,4 @@ karena record uji sudah dihapus dan 7 record lama tidak berubah. Ekspor ulang se
 - Durasi UAS: 100 menit.
 - Lingkungan pengerjaan: Laragon dan localhost.
 - Pengumpulan: Repositori GitHub dan LMS.
-- Status: [Belum diperiksa oleh mahasiswa]
+- Status: Persiapan teknis dan materi telah diperiksa.
