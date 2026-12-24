@@ -66,3 +66,23 @@ MariaDB 10.11, Chromium) memakai data ekspor basis data P14, bukan di Laragon.
 - Penyajian data kontak: [Data berhasil ditampilkan]
 
 **Status pemeriksaan:** [Berhasil untuk lingkungan uji; Laragon belum diperiksa]
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500019`
+- Nama tabel: `tbl_kontak_2611500019`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya]
+- Jumlah record saat pemeriksaan: [7]
+- Record yang tersedia untuk pengujian: [ID 1 sampai 7]
+
+**Hasil pemeriksaan:**
+- Basis data tersedia: [Ya]
+- Tabel kontak tersedia: [Ya]
+- Struktur atribut sesuai: [Ya]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
+- Record kontak tersedia: [Ya]
+
+**Status pemeriksaan:** [Berhasil]
+
+**Catatan kendala:** [Tidak ada]
